@@ -1,6 +1,13 @@
 # @ambar-bidkar/react-password-strength-meter
 
+[![npm version](https://img.shields.io/npm/v/@ambar-bidkar/react-password-strength-meter.svg)](https://www.npmjs.com/package/@ambar-bidkar/react-password-strength-meter)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/AmbarBidkar/react-password-strength-meter/blob/main/LICENSE)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/@ambar-bidkar/react-password-strength-meter)
+[![live demo](https://img.shields.io/badge/demo-live-black.svg)](https://react-password-strength-meter-demo.vercel.app)
+
 Password strength for React: a pure analyzer, a memoized hook and an accessible meter. Zero runtime dependencies, no network calls, under 3 KB gzipped.
+
+**[Live Demo](https://react-password-strength-meter-demo.vercel.app)** · **[npm](https://www.npmjs.com/package/@ambar-bidkar/react-password-strength-meter)** · **[GitHub](https://github.com/AmbarBidkar/react-password-strength-meter)**
 
 - Score from 0 (very weak) to 4 (strong), entropy in bits, and an offline crack-time tier
 - Discounts common words, l33t spelling, keyboard walks, sequences, years and repeats
@@ -65,6 +72,14 @@ analyzePassword("Summer2026!").score; // 0
 ## What it cannot tell you
 
 This is an estimate, meant to guide people while they type. The word list is small and English, and the package cannot know whether a password has leaked. Enforce your policy on the server, and check new passwords against a breach list such as Have I Been Pwned.
+
+## Links
+
+- **Live Demo:** https://react-password-strength-meter-demo.vercel.app
+- **npm Package:** https://www.npmjs.com/package/@ambar-bidkar/react-password-strength-meter
+- **Source Code:** https://github.com/AmbarBidkar/react-password-strength-meter
+- **Issues:** https://github.com/AmbarBidkar/react-password-strength-meter/issues
+- **Portfolio:** https://ambar-bidkar.vercel.app
 
 ## License
 

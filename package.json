@@ -1,6 +1,6 @@
 {
   "name": "@ambar-bidkar/react-password-strength-meter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency password strength analyzer, React hook, and accessible meter.",
   "keywords": [
     "react",
@@ -14,6 +14,14 @@
   ],
   "license": "MIT",
   "author": "Ambar Bidkar",
+  "homepage": "https://react-password-strength-meter-demo.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmbarBidkar/react-password-strength-meter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AmbarBidkar/react-password-strength-meter/issues"
+  },
   "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
