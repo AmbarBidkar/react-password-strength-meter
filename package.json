@@ -1,6 +1,6 @@
 {
   "name": "@ambar-bidkar/react-password-strength-meter",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Zero-dependency password strength analyzer, React hook, and accessible meter.",
   "keywords": [
     "react",

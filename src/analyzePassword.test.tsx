@@ -130,4 +130,40 @@ describe("React", () => {
     expect(meter.getAttribute("aria-valuetext")).toBe("Stark");
     expect(container.querySelectorAll("[data-filled]")).toHaveLength(4);
   });
+
+  it("supports classNames, unstyled mode, colors, segments, labelPosition, renderLabel and children", () => {
+    const { container, rerender } = render(
+      <StrengthMeter
+        password="x7#Kp2!mQ9vT"
+        segments={5}
+        labelPosition="top"
+        colors={{ success: "#10b981" }}
+        classNames={{ root: "r", bar: "b", segment: "s", filled: "f", empty: "e", label: "l" }}
+        renderLabel={({ text, score }) => `${text} (${score}/4)`}
+      />,
+    );
+    const root = container.firstElementChild!;
+    expect(root.className).toBe("r");
+    expect(root.getAttribute("data-color")).toBe("success");
+    expect(root.firstElementChild!.className).toBe("l");
+    expect(root.firstElementChild!.textContent).toBe("Strong (4/4)");
+    expect(container.querySelectorAll(".s")).toHaveLength(5);
+    expect(container.querySelectorAll(".f")).toHaveLength(5);
+    expect((container.querySelector(".s") as HTMLElement).style.backgroundColor).toBe("rgb(16, 185, 129)");
+
+    const unstyled = render(
+      <StrengthMeter password="qwerty" unstyled segments={4} classNames={{ bar: "ub", segment: "us", filled: "uf", empty: "ue" }} />,
+    );
+    expect((unstyled.container.querySelector(".ub") as HTMLElement).getAttribute("style")).toBeNull();
+    expect((unstyled.container.querySelector(".us") as HTMLElement).getAttribute("style")).toBeNull();
+    expect(unstyled.container.querySelectorAll(".uf")).toHaveLength(1);
+    expect(unstyled.container.querySelectorAll(".ue")).toHaveLength(3);
+
+    rerender(
+      <StrengthMeter password="x7#Kp2!mQ9vT">
+        {({ score, label }) => <p data-testid="custom">{`${label}:${score}`}</p>}
+      </StrengthMeter>,
+    );
+    expect(screen.getByTestId("custom").textContent).toBe("Strong:4");
+  });
 });

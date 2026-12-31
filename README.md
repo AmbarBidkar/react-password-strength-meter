@@ -29,7 +29,56 @@ import { StrengthMeter } from "@ambar-bidkar/react-password-strength-meter";
 <StrengthMeter password={password} minLength={10} />;
 ```
 
-Recolor it with CSS variables: `--psm-track`, `--psm-critical`, `--psm-danger`, `--psm-warning`, `--psm-info`, `--psm-success`. It also takes `className`, `style`, `labels` (five strings, weakest first), `showLabel` and `aria-label`.
+Recolor or restyle it with CSS variables:
+
+- **Colors:** `--psm-track`, `--psm-critical`, `--psm-danger`, `--psm-warning`, `--psm-info`, `--psm-success`
+- **Layout & motion:** `--psm-gap`, `--psm-height`, `--psm-radius`, `--psm-transition`
+- **Label:** `--psm-label-color`, `--psm-label-size`, `--psm-label-weight`, `--psm-label-gap`
+
+It also accepts `className`, `style`, `classNames` (`root`, `bar`, `segment`, `filled`, `empty`, `label`), `styles`, `unstyled`, `colors` (JS theme object), `segments` (default `4`), `labels` (five strings, weakest first), `labelPosition` (`"top"` | `"bottom"`), `showLabel`, `aria-label`, `renderLabel`, and a `children` render prop.
+
+### Theming examples
+
+```tsx
+// 1. Match your page theme with CSS variables
+<StrengthMeter
+  password={password}
+  style={{
+    "--psm-height": "8px",
+    "--psm-radius": "999px",
+    "--psm-gap": "6px",
+    "--psm-track": "#e2e8f0",
+    "--psm-success": "#10b981",
+    "--psm-label-color": "#475569",
+    "--psm-label-size": "12px",
+    "--psm-label-gap": "6px",
+  } as React.CSSProperties}
+/>
+
+// 2. Full Tailwind control (zero inline styles)
+<StrengthMeter
+  password={password}
+  unstyled
+  segments={5}
+  labelPosition="top"
+  classNames={{
+    bar: "flex gap-1.5",
+    segment: "h-2 flex-1 rounded-full transition-colors",
+    filled: "bg-emerald-500",
+    empty: "bg-zinc-200 dark:bg-zinc-800",
+    label: "mb-1 text-xs font-medium text-zinc-600 dark:text-zinc-300",
+  }}
+/>
+
+// 3. Render prop (complete custom UI)
+<StrengthMeter password={password}>
+  {({ score, label, crackTime, rules }) => (
+    <div>
+      {label} ({score}/4) — {crackTime}
+    </div>
+  )}
+</StrengthMeter>
+```
 
 ## Hook
 
